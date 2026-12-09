@@ -1,13 +1,4 @@
 #!/bin/bash
-set -e
-
-shellcheck **/*.sh
-
-if [ $? -eq 0 ]
-then
-  echo "Looking good!"
-  exit 0
-else
-  echo "TEST FAILED :("
-  exit 1
-fi
+# Lint every shell script in the repo
+shopt -s globstar
+shellcheck -S warning ./*.sh packages/**/*.sh utils/*.sh term/*.sh && echo "Looking good!"

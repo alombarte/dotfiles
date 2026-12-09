@@ -10,13 +10,6 @@ export ZSH=~/.oh-my-zsh
 ZSH_THEME="half-life"
 DEFAULT_USER="artomb"
 
-# POWERLEVEL9k plugin
-#POWERLEVEL9K_DISABLE_RPROMPT=true
-#POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(dir_writable context dir vcs)
-#POWERLEVEL9K_SHORTEN_DIR_LENGTH=1
-#POWERLEVEL9K_SHORTEN_DELIMITER=""
-#POWERLEVEL9K_SHORTEN_STRATEGY="truncate_from_right"
-
 # Uncomment the following line to use case-sensitive completion.
 # CASE_SENSITIVE="true"
 
@@ -69,9 +62,6 @@ export EDITOR='nvim'
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
 
-# only in Mac:
-# ssh-add -K ~/.ssh/id_rsa &> /dev/null
-
 # Set personal aliases, overriding those provided by oh-my-zsh libs,
 # plugins, and themes. Aliases can be placed here, though oh-my-zsh
 # users are encouraged to define aliases within the ZSH_CUSTOM folder.
@@ -95,15 +85,15 @@ export EDITOR='nvim'
 plugins=(git aws)
 
 source $ZSH/oh-my-zsh.sh
-source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
-source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+[ -f ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+[ -f ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # Pasting in the terminal is slow as hell,
 # https://github.com/zsh-users/zsh-syntax-highlighting/issues/295
 zstyle ':bracketed-paste-magic' active-widgets '.self-*'
 
 # Pip and local bins:
-export PATH="/home/artomb/.local/bin/:/home/artomb/.bin/:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.bin:$PATH"
 
 # Go
 #export GOROOT=/usr/local/opt/go/libexec/
@@ -112,7 +102,6 @@ export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
 
 # NPM global
 export PATH=~/.npm-global/bin:$PATH
-export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 
 # Remove the lambda from the command line
 # https://github.com/robbyrussell/oh-my-zsh/blob/master/themes/half-life.zsh-theme#L96
@@ -120,8 +109,18 @@ PROMPT=$' %{$limegreen%}%~%{$reset_color%}$(ruby_prompt_info " with%{$fg[red]%} 
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/google-cloud-sdk/path.zsh.inc"; fi
+
 # The next line enables shell command completion for gcloud.
-if [ -f '/Users/artomb/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/artomb/google-cloud-sdk/completion.zsh.inc'; fi
+if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-
+# 1Password SSH agent (keys live in 1Password, not on disk)
+[ -S "$HOME/.1password/agent.sock" ] && export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"

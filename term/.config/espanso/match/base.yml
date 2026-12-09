@@ -28,32 +28,9 @@ matches:
       {{< /button >}}
       {{< button url="URL" type="inversed" >}}go.sum validator{{< /button >}}
       {{< /button-group >}}
-  - trigger: ":tel"
-    replace: "{{output}}"
-    vars:
-      - name: output
-        type: choice
-        params:
-          values:
-            - label: "Me"
-              id: "+34 "
-            - label: "G"
-              id: "+34 "
-            - label: "Twilio"
-              id: "+1 "
-  - trigger: ":meet"
-    replace: "{{output}}"
-    vars:
-      - name: output
-        type: choice
-        params:
-          values:
-            - label: "Me"
-              id: "https://calendar.app.google/bLL1pJzKJZey77sp9"
-            - label: "G"
-              id: "https://krakend.pipedrive.com/scheduler/6mB4q3FG/krakend-meeting"
-            - label: "Tots"
-              id: "https://calendar.app.google/CLoXYVgnFiiMbnCp9"
+  - trigger: ":dark"
+    replace: |
+      <img src="/images/documentation/" class="dark-version-available" title="">
   - trigger: ":term"
     replace: |
       {{< terminal title="Term" >}}

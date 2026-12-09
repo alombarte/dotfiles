@@ -1,36 +1,19 @@
-# PACKAGES TO INSTALL via APT
+# PACKAGES TO INSTALL via APT (Ubuntu)
+# Third-party repos (Chrome, Docker, 1Password) are added by their own scripts.
 
 # Basics (needed to operate this repo)
-git wget curl zsh stow vim python3
+git wget curl zsh stow python3 build-essential unzip zip
 
 # Term
-tilix tilix-common terminator xclip fonts-powerline
-jq
-rclone
-bat
-tmux
-
-# Desktop
-flameshot
-
-# echo "whatever" | gpg2 --clearsign
-#pinentry
-
-# Test bash scripts
+tilix terminator xclip wl-clipboard fonts-powerline
+neovim jq bat tmux rclone dos2unix
 shellcheck
 
-# VPN (OpenVPN + Juniper VPN / Cisco AnyConnect)
-#openvpn network-manager-openvpn network-manager-openvpn-gnome
-#openconnect network-manager-openconnect-gnome
+# Desktop
+flameshot pavucontrol
 
-# Add signature as PDF annotation (Is not Mac's Preview, but at least gets the job done)
-xournal
-#okular
+# Documents (okular + xournal to sign PDFs, pdfsam to split/merge)
+okular xournal pdfsam
 
-# Video
-ffmpeg
-#kazam
-obs-studio
-
-# Kindle
-#calibre
+# Media
+ffmpeg obs-studio gimp

@@ -1,1 +1,2 @@
-editors/.config/Code/
+# Private files, fetched from 1Password by `make secrets`. Never commit them.
+term/.config/espanso/match/personal.yml

@@ -1,8 +1,7 @@
 [user]
 	name = Albert Lombarte
 	email = albert@krakend.io
-    #signingkey = D97AB5B9AD8B81D2
-	signingkey = /home/artomb/.ssh/id_rsa.pub
+	signingkey = ~/.ssh/id_rsa.pub
 [color]
 	diff = auto
 	status = auto
@@ -60,3 +59,10 @@
     format = ssh
 [gpg "ssh"]
     allowedSignersFile = ~/.ssh/allowed_signers
+	program = /opt/1Password/op-ssh-sign
+[credential "https://github.com"]
+	helper = 
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !gh auth git-credential

@@ -7,53 +7,35 @@
 ╚═════╝  ╚═════╝    ╚═╝   ╚═╝     ╚═╝╚══════╝╚══════╝╚══════╝
 ```
 
-[![Build Status](https://travis-ci.org/alombarte/dotfiles.svg?branch=master)](https://travis-ci.org/alombarte/dotfiles)
+My collection of **dotfiles, software and scripts**. On a new machine the only thing I need is my 1Password account.
 
-My collection of **dotfiles, software and scripts** used in Mac and Linux. When I have a new machine I just run `make`.
+# New machine (Ubuntu)
 
+    curl -fsSL https://raw.githubusercontent.com/alombarte/dotfiles/master/bootstrap.sh | bash
 
-# Installation
-Clone the repository under `~/.dotfiles`:
+It installs 1Password, waits for you to sign in and enable **Settings → Developer → SSH agent** and **Integrate with 1Password CLI**, clones this repo under `~/.dotfiles` and runs `make all`.
 
-    git clone https://github.com/alombarte/dotfiles.git ~/.dotfiles
+# Make targets
 
-Dependencies:
+    make packages   # software from the .txt lists and packages/
+    make dotfiles   # symlinks with stow: editors git term ssh
+    make secrets    # private files from 1Password
+    make test       # shellcheck
 
-- `make`
-- `curl`
-- `git`
+## Software
+Declared in `.txt` files, comments and empty lines allowed:
 
-Install all **selected software** (you might want to change it):
+- `linux-apt.txt` - installed with `apt-get`
+- `linux-apt-uninstall.txt` - distro defaults that get REMOVED
+- `linux-snap.txt` - installed with `snap` (flags such as `--classic` allowed)
+- `mac-brew.txt` - Mac only, not maintained right now
 
-	make packages
+Scripts under `packages/common` run everywhere, `packages/Linux` and `packages/Darwin` per OS.
 
-    # or alternatively
-    
-    ./packages/install.sh
+## Secrets
+This repo is public. Anything private lives in 1Password as documents named `dotfiles/<name>`, see `secrets.sh` for the list and paths.
 
-Install a group of dotfiles in the HOME dir:
-   
-    stow term git
+    ./secrets.sh pull   # 1Password -> machine
+    ./secrets.sh push   # machine -> 1Password, after editing one of those files
 
-
-## Software installed via package systems
-All the software installed through package systems (brew, apt, snap..) is declared in `.txt` files. Edit these files to select what is installed in your computer. Mac systems use only `brew`, while Linux use `apt` and `snap`.
-
-**Linux**:
-
-- linux-apt-uninstall.txt - Software that comes with Linux distributions, such as card games, that I don't need. Will be REMOVED.
-- linux-apt.txt - All the software installed using `apt-get install`
-- linux-brew.txt - Packages installed via [Snap](https://snapcraft.io/store)
-
-**Mac**:
-
-- mac-brew.txt - List of software installed using [brew](https://brew.sh/)
-
-Custom software (under `packages`):
-
-- `common`: software installed in both Mac and Linux
-- `Linux`
-- `Darwin` (Mac)
-
-## Dotfiles
-The dotfiles are managed using [stow](https://www.gnu.org/software/stow/), a small utility that manages symlinks for you.
+SSH keys never touch the disk: the 1Password SSH agent serves them and signs git commits. The repo only holds the public key. Old and customer keys are archived in Dropbox (`~/Dropbox/DOTFILES/.ssh`), use them with `ssh -i`.

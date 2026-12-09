@@ -1,8 +1,6 @@
-.PHONY: all default install packages dotfiles
+.PHONY: all install packages dotfiles secrets test
 
-all: packages dotfiles
-
-default: install
+all: packages dotfiles secrets
 
 install: all
 
@@ -10,13 +8,15 @@ packages:
 	bash packages/install.sh
 
 dotfiles:
-	# add aliases for dotfiles
-	stow -v editors git term keyboard
+	# Real dirs first, so stow links the files inside and never the whole dir
+	mkdir -p ~/.ssh ~/.config/Code/User
+	chmod 700 ~/.ssh
+	stow -v editors git term ssh
+	# Tilix settings
+	./term/tilix.sh load
 
-	# Non public dotfiles
-	cd ~/Dropbox && stow DOTFILES
+secrets:
+	./secrets.sh pull
 
-	chmod 700 -R ~/.ssh
-
-	# Loading Tilix settings
-	~/.dotfiles/term/tilix.sh load
+test:
+	./test.sh
