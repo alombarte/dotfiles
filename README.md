@@ -38,4 +38,4 @@ This repo is public. Anything private lives in 1Password as documents named `dot
     ./secrets.sh pull   # 1Password -> machine
     ./secrets.sh push   # machine -> 1Password, after editing one of those files
 
-SSH keys never touch the disk: the 1Password SSH agent serves them and signs git commits. The repo only holds the public key. Old and customer keys are archived in Dropbox (`~/Dropbox/DOTFILES/.ssh`), use them with `ssh -i`.
+SSH keys never touch the disk: the 1Password SSH agent serves them and signs git commits. The repo only holds the public key.

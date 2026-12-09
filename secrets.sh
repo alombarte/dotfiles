@@ -42,7 +42,7 @@ push() {
   vault="${OP_VAULT:-Private}"
   for entry in "${FILES[@]}"; do
     name="${entry%%|*}"; path="${entry#*|}"
-    # Follow symlinks (e.g. files still living in Dropbox)
+    # -e follows symlinks
     [ -e "$path" ] || { echo "- skip $path (missing)"; continue; }
     if op document get "dotfiles/$name" --vault "$vault" >/dev/null 2>&1; then
       op document edit "dotfiles/$name" "$path" --vault "$vault" >/dev/null
