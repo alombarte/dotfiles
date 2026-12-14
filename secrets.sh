@@ -21,6 +21,11 @@ FILES=(
   "gitrepos|$HOME/.gitrepos"
   "rclone_excluded_files.txt|$HOME/.rclone_excluded_files.txt"
   "espanso-personal.yml|$DOTFILES/term/.config/espanso/match/personal.yml"
+  "tif/data-path|$HOME/.config/tif/data-path"
+  "tif/calendar-url|$HOME/.config/tif/calendar-url"
+  "tif/calendar-hide|$HOME/.config/tif/calendar-hide"
+  "tif/gmail-client.json|$HOME/.config/tif/gmail-client.json"
+  "tif/gmail-token.json|$HOME/.config/tif/gmail-token.json"
 )
 
 command -v op >/dev/null || { echo "Install the 1Password CLI first (op)"; exit 1; }

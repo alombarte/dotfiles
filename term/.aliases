@@ -38,4 +38,4 @@ alias open="xdg-open"
 alias vim="nvim"
 alias vi="nvim"
 alias o="open"
-
+alias tif='noglob tif'

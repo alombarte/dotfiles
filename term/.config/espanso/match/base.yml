@@ -56,6 +56,8 @@ matches:
               }
           ]
       }
+  - trigger: ":tif"
+    replace: ~/Documents/tiffany
   - trigger: ":web"
     replace: ~/git/krakend/website
   - trigger: ":docs"
