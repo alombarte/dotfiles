@@ -21,16 +21,40 @@ FILES=(
   "gitrepos|$HOME/.gitrepos"
   "rclone_excluded_files.txt|$HOME/.rclone_excluded_files.txt"
   "espanso-personal.yml|$DOTFILES/term/.config/espanso/match/personal.yml"
-  "tif/data-path|$HOME/.config/tif/data-path"
-  "tif/calendar-url|$HOME/.config/tif/calendar-url"
-  "tif/calendar-hide|$HOME/.config/tif/calendar-hide"
-  "tif/gmail-client.json|$HOME/.config/tif/gmail-client.json"
-  "tif/gmail-token.json|$HOME/.config/tif/gmail-token.json"
+)
+
+# Whole folders: every file inside goes as "dotfiles/<prefix>/<file>"
+# prefix | local dir
+DIRS=(
+  "tif|$HOME/.config/tif"
 )
 
 command -v op >/dev/null || { echo "Install the 1Password CLI first (op)"; exit 1; }
 
+# Add to FILES the files of each folder in DIRS: the local ones (push)
+# or the ones already in 1Password (pull)
+add_dir_files() {
+  for entry in "${DIRS[@]}"; do
+    prefix="${entry%%|*}"; dir="${entry#*|}"
+    if [ "$1" = local ]; then
+      [ -d "$dir" ] || continue
+      while read -r f; do
+        FILES+=("$prefix/$(basename "$f")|$f")
+      done < <(find "$dir" -maxdepth 1 -type f | sort)
+    else
+      while read -r title; do
+        FILES+=("${title#dotfiles/}|$dir/${title#dotfiles/"$prefix"/}")
+      done < <(op document list --format json | python3 -c '
+import json, sys
+for d in json.load(sys.stdin):
+    if d["title"].startswith(sys.argv[1]): print(d["title"])
+' "dotfiles/$prefix/")
+    fi
+  done
+}
+
 pull() {
+  add_dir_files remote
   for entry in "${FILES[@]}"; do
     name="${entry%%|*}"; path="${entry#*|}"
     mkdir -p "$(dirname "$path")"
@@ -45,6 +69,7 @@ pull() {
 
 push() {
   vault="${OP_VAULT:-Private}"
+  add_dir_files local
   for entry in "${FILES[@]}"; do
     name="${entry%%|*}"; path="${entry#*|}"
     # -e follows symlinks
